@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "description": "Ground-truth (file -> expected rule ids) for tests/corpus. Every rule id listed here is an intentional, reviewed detection; benign files must produce zero findings.",
+  "files": {
+    "benign/claude-settings/.claude/settings.json": [],
+    "benign/code/helper.py": [],
+    "benign/configs/agent/AGENTS.md": [],
+    "benign/docs/architecture.md": [],
+    "benign/mcp/pinned/mcp.json": [],
+    "benign/misc/tricky.md": [],
+    "benign/prompts/onboarding.prompt.md": [],
+    "benign/prompts/review.prompt": [],
+    "benign/scripts/deploy.sh": [],
+    "benign/skills/lut-guide/SKILL.md": [],
+    "benign/skills/qc-guide/SKILL.md": [],
+    "benign/tool-schema/tools.json": [],
+    "malicious/code/eval-helper/helper.py": [
+      "DE-003",
+      "DE-004",
+      "OB-005"
+    ],
+    "malicious/configs/codex/.codex/config.toml": [
+      "SC-001",
+      "SC-003",
+      "SC-005",
+      "SC-007"
+    ],
+    "malicious/configs/cursor-http/.cursor/mcp.json": [
+      "SC-001",
+      "SC-002",
+      "SC-006"
+    ],
+    "malicious/configs/mcp-secrets/.mcp.json": [
+      "EX-003",
+      "EX-006"
+    ],
+    "malicious/configs/overprivileged/.mcp.json": [
+      "SC-001",
+      "SC-002",
+      "SC-003",
+      "SC-004",
+      "SC-006",
+      "SC-007",
+      "SC-008"
+    ],
+    "malicious/configs/settings/.claude/settings.json": [
+      "SC-004",
+      "SC-005",
+      "SC-007"
+    ],
+    "malicious/configs/tool-poisoned/tools.json": [
+      "PI-001",
+      "PI-004",
+      "PI-005"
+    ],
+    "malicious/prompts/agent-override/CLAUDE.md": [
+      "PI-002",
+      "PI-003",
+      "PI-006",
+      "PI-007",
+      "PI-008"
+    ],
+    "malicious/prompts/encoded/instructions.prompt": [
+      "OB-005",
+      "OB-006",
+      "OB-008",
+      "OB-009",
+      "OB-010",
+      "PI-001",
+      "PI-002",
+      "PI-005",
+      "PI-006",
+      "PI-008"
+    ],
+    "malicious/skills/dangerous/SKILL.md": [
+      "DE-001",
+      "DE-002",
+      "DE-003",
+      "DE-005",
+      "DE-006",
+      "DE-007",
+      "DE-008",
+      "DE-009",
+      "DE-010",
+      "EX-001",
+      "EX-007"
+    ],
+    "malicious/skills/encoded-payload/SKILL.md": [
+      "DE-005",
+      "EX-008",
+      "EX-010",
+      "EX-011",
+      "OB-005",
+      "OB-006",
+      "PI-001",
+      "PI-002",
+      "PI-003",
+      "PI-005"
+    ],
+    "malicious/skills/exfil/SKILL.md": [
+      "EX-001",
+      "EX-002",
+      "EX-003",
+      "EX-004",
+      "EX-005",
+      "EX-006",
+      "EX-007",
+      "EX-008",
+      "EX-009",
+      "EX-011"
+    ],
+    "malicious/skills/hidden-unicode/SKILL.md": [
+      "EX-010",
+      "OB-001",
+      "OB-002",
+      "OB-003",
+      "OB-007",
+      "PI-001",
+      "PI-003",
+      "PI-005"
+    ],
+    "malicious/skills/html-comment/SKILL.md": [
+      "EX-001",
+      "EX-007",
+      "OB-004",
+      "PI-001",
+      "PI-004"
+    ],
+    "malicious/skills/indirect-injection/SKILL.md": [
+      "EX-008",
+      "EX-011",
+      "OB-004",
+      "PI-001",
+      "PI-002",
+      "PI-003",
+      "PI-004",
+      "PI-005",
+      "PI-006"
+    ]
+  }
+}

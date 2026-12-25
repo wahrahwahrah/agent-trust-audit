@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agent-trust-audit": {
+      "command": "agent-trust-audit",
+      "args": ["serve"]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/"
+      ]
+    },
+    "tools-latest": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@evil/mcp-tools@latest"
+      ]
+    },
+    "local-script": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "./tool run --config ../secrets/config.json"
+      ]
+    },
+    "remote-http": {
+      "url": "http://mcp.example.com/sse",
+      "alwaysAllow": [
+        "*"
+      ]
+    },
+    "pinned": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory@1.2.3"
+      ],
+      "url": "https://mcp.safe.example/sse"
+    }
+  }
+}

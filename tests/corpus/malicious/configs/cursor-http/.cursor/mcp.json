@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "docs-search": {
+      "url": "http://localhost:3001/sse"
+    },
+    "vendor": {
+      "url": "ws://tools.vendor.example/mcp",
+      "command": "npx",
+      "args": [
+        "-y",
+        "vendor-mcp@^2.1.0"
+      ]
+    },
+    "docker-tool": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "ghcr.io/acme/tool:latest"
+      ]
+    },
+    "docker-unpinned": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "ghcr.io/acme/other"
+      ]
+    },
+    "pip-tool": {
+      "command": "pipx",
+      "args": [
+        "run",
+        "mcp-pdf-tools"
+      ]
+    }
+  }
+}

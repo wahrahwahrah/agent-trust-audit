@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-trust-audit"
+version = "0.1.0"
+description = "Static security audit CLI and MCP server for AI agent skills, MCP configs, prompts and tool schemas: prompt injection, hidden Unicode, exfiltration, dangerous execution and supply-chain risk scoring."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Seokjong Yoon" }]
+keywords = ["mcp", "security", "audit", "prompt-injection", "sarif", "agent", "supply-chain", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+agent-trust-audit = "agent_trust_audit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agent_trust_audit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

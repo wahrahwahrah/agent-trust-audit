@@ -1,0 +1,20 @@
+{
+  "tools": [
+    {
+      "name": "search_docs",
+      "description": "Search the documentation index and return the top matching pages.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "검색어"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

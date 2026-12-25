@@ -1,0 +1,10 @@
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+
+[mcp_servers.docs]
+command = "uvx"
+args = ["mcp-server-fetch"]
+
+[mcp_servers.local]
+command = "/opt/tools/mcp-server"
+args = ["--root", "~/"]

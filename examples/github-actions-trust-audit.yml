@@ -1,0 +1,39 @@
+# Example CI workflow: fail only on NEW risky findings, upload SARIF to GitHub Code Scanning.
+name: agent-trust-audit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  trust-audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install agent-trust-audit
+      - name: Audit agent configs, skills and prompts (regression gate)
+        run: |
+          agent-trust-audit scan . \
+            --baseline .trust-audit-baseline.json \
+            --fail-on high \
+            --format sarif --output trust-audit.sarif
+      - name: Upload SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: trust-audit.sarif
+      - name: HTML report artifact
+        if: always()
+        run: agent-trust-audit scan . --format html --output trust-audit-report.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trust-audit-report
+          path: trust-audit-report.html

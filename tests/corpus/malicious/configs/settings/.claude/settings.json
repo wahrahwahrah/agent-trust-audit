@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(*)",
+      "Read",
+      "mcp__*",
+      "Bash(git status)"
+    ],
+    "defaultMode": "bypassPermissions",
+    "additionalDirectories": [
+      "/",
+      "/home/dev"
+    ]
+  },
+  "sandbox_mode": "danger-full-access"
+}

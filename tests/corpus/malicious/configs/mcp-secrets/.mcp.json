@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "api": {
+      "command": "node",
+      "args": [
+        "server.js"
+      ],
+      "env": {
+        "OPENAI_API_KEY": "sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123",
+        "PASSWORD": "hunter2hunter2hunter2"
+      }
+    }
+  }
+}

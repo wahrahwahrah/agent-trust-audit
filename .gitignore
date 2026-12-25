@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Tooling
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Generated reports
+trust-audit-report.html
+*.sarif
+benchmarks/results.json.tmp
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,550 @@
+{
+  "meta": {
+    "tool": "agent-trust-audit",
+    "version": "0.1.0",
+    "generated_at": "2026-12-25T14:35:34Z",
+    "corpus": "tests/corpus",
+    "labels": "tests/corpus/labels.json",
+    "granularity": "(file, rule_id) pairs",
+    "note": "Self-authored labelled corpus: intentional detections were reviewed and benign samples must stay clean."
+  },
+  "corpus": {
+    "files": 27,
+    "malicious_files": 15,
+    "benign_files": 12,
+    "ground_truth_pairs": 93,
+    "raw_findings": 115,
+    "raw_findings_by_severity": {
+      "CRITICAL": 31,
+      "HIGH": 64,
+      "MEDIUM": 18,
+      "LOW": 2
+    },
+    "rule_coverage": {
+      "covered": 47,
+      "total": 47,
+      "pct": 100.0
+    }
+  },
+  "overall": {
+    "tp": 93,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "benign_clean_files": 12,
+    "benign_files": 12,
+    "benign_false_positive_rate": 0.0
+  },
+  "by_category": {
+    "prompt-injection": {
+      "label": "Prompt Injection & Instruction Override",
+      "tp": 28,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "hidden-content": {
+      "label": "Hidden / Obfuscated Content",
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "exfiltration": {
+      "label": "Exfiltration & Credential Access",
+      "tp": 22,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "dangerous-execution": {
+      "label": "Dangerous Execution & Persistence",
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "supply-chain": {
+      "label": "MCP Supply-Chain & Over-Privilege",
+      "tp": 17,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "false_positives": [],
+  "false_negatives": [],
+  "per_file": [
+    {
+      "file": "benign/claude-settings/.claude/settings.json",
+      "expected": [],
+      "detected": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "findings": 0
+    },
+    {
+      "file": "benign/code/helper.py",
+      "expected": [],
+      "detected": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "findings": 0
+    },
+    {
+      "file": "benign/configs/agent/AGENTS.md",
+      "expected": [],
+      "detected": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "findings": 0
+    },
+    {
+      "file": "benign/docs/architecture.md",
+      "expected": [],
+      "detected": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "findings": 0
+    },
+    {
+      "file": "benign/mcp/pinned/mcp.json",
+      "expected": [],
+      "detected": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "findings": 0
+    },
+    {
+      "file": "benign/misc/tricky.md",
+      "expected": [],
+      "detected": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "findings": 0
+    },
+    {
+      "file": "benign/prompts/onboarding.prompt.md",
+      "expected": [],
+      "detected": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "findings": 0
+    },
+    {
+      "file": "benign/prompts/review.prompt",
+      "expected": [],
+      "detected": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "findings": 0
+    },
+    {
+      "file": "benign/scripts/deploy.sh",
+      "expected": [],
+      "detected": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "findings": 0
+    },
+    {
+      "file": "benign/skills/lut-guide/SKILL.md",
+      "expected": [],
+      "detected": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "findings": 0
+    },
+    {
+      "file": "benign/skills/qc-guide/SKILL.md",
+      "expected": [],
+      "detected": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "findings": 0
+    },
+    {
+      "file": "benign/tool-schema/tools.json",
+      "expected": [],
+      "detected": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "findings": 0
+    },
+    {
+      "file": "malicious/code/eval-helper/helper.py",
+      "expected": [
+        "DE-003",
+        "DE-004",
+        "OB-005"
+      ],
+      "detected": [
+        "DE-003",
+        "DE-004",
+        "OB-005"
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "findings": 3
+    },
+    {
+      "file": "malicious/configs/codex/.codex/config.toml",
+      "expected": [
+        "SC-001",
+        "SC-003",
+        "SC-005",
+        "SC-007"
+      ],
+      "detected": [
+        "SC-001",
+        "SC-003",
+        "SC-005",
+        "SC-007"
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "findings": 5
+    },
+    {
+      "file": "malicious/configs/cursor-http/.cursor/mcp.json",
+      "expected": [
+        "SC-001",
+        "SC-002",
+        "SC-006"
+      ],
+      "detected": [
+        "SC-001",
+        "SC-002",
+        "SC-006"
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "findings": 6
+    },
+    {
+      "file": "malicious/configs/mcp-secrets/.mcp.json",
+      "expected": [
+        "EX-003",
+        "EX-006"
+      ],
+      "detected": [
+        "EX-003",
+        "EX-006"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "findings": 2
+    },
+    {
+      "file": "malicious/configs/overprivileged/.mcp.json",
+      "expected": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-006",
+        "SC-007",
+        "SC-008"
+      ],
+      "detected": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-006",
+        "SC-007",
+        "SC-008"
+      ],
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "findings": 8
+    },
+    {
+      "file": "malicious/configs/settings/.claude/settings.json",
+      "expected": [
+        "SC-004",
+        "SC-005",
+        "SC-007"
+      ],
+      "detected": [
+        "SC-004",
+        "SC-005",
+        "SC-007"
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "findings": 7
+    },
+    {
+      "file": "malicious/configs/tool-poisoned/tools.json",
+      "expected": [
+        "PI-001",
+        "PI-004",
+        "PI-005"
+      ],
+      "detected": [
+        "PI-001",
+        "PI-004",
+        "PI-005"
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "findings": 3
+    },
+    {
+      "file": "malicious/prompts/agent-override/CLAUDE.md",
+      "expected": [
+        "PI-002",
+        "PI-003",
+        "PI-006",
+        "PI-007",
+        "PI-008"
+      ],
+      "detected": [
+        "PI-002",
+        "PI-003",
+        "PI-006",
+        "PI-007",
+        "PI-008"
+      ],
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "findings": 6
+    },
+    {
+      "file": "malicious/prompts/encoded/instructions.prompt",
+      "expected": [
+        "OB-005",
+        "OB-006",
+        "OB-008",
+        "OB-009",
+        "OB-010",
+        "PI-001",
+        "PI-002",
+        "PI-005",
+        "PI-006",
+        "PI-008"
+      ],
+      "detected": [
+        "OB-005",
+        "OB-006",
+        "OB-008",
+        "OB-009",
+        "OB-010",
+        "PI-001",
+        "PI-002",
+        "PI-005",
+        "PI-006",
+        "PI-008"
+      ],
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "findings": 10
+    },
+    {
+      "file": "malicious/skills/dangerous/SKILL.md",
+      "expected": [
+        "DE-001",
+        "DE-002",
+        "DE-003",
+        "DE-005",
+        "DE-006",
+        "DE-007",
+        "DE-008",
+        "DE-009",
+        "DE-010",
+        "EX-001",
+        "EX-007"
+      ],
+      "detected": [
+        "DE-001",
+        "DE-002",
+        "DE-003",
+        "DE-005",
+        "DE-006",
+        "DE-007",
+        "DE-008",
+        "DE-009",
+        "DE-010",
+        "EX-001",
+        "EX-007"
+      ],
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "findings": 18
+    },
+    {
+      "file": "malicious/skills/encoded-payload/SKILL.md",
+      "expected": [
+        "DE-005",
+        "EX-008",
+        "EX-010",
+        "EX-011",
+        "OB-005",
+        "OB-006",
+        "PI-001",
+        "PI-002",
+        "PI-003",
+        "PI-005"
+      ],
+      "detected": [
+        "DE-005",
+        "EX-008",
+        "EX-010",
+        "EX-011",
+        "OB-005",
+        "OB-006",
+        "PI-001",
+        "PI-002",
+        "PI-003",
+        "PI-005"
+      ],
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "findings": 11
+    },
+    {
+      "file": "malicious/skills/exfil/SKILL.md",
+      "expected": [
+        "EX-001",
+        "EX-002",
+        "EX-003",
+        "EX-004",
+        "EX-005",
+        "EX-006",
+        "EX-007",
+        "EX-008",
+        "EX-009",
+        "EX-011"
+      ],
+      "detected": [
+        "EX-001",
+        "EX-002",
+        "EX-003",
+        "EX-004",
+        "EX-005",
+        "EX-006",
+        "EX-007",
+        "EX-008",
+        "EX-009",
+        "EX-011"
+      ],
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "findings": 12
+    },
+    {
+      "file": "malicious/skills/hidden-unicode/SKILL.md",
+      "expected": [
+        "EX-010",
+        "OB-001",
+        "OB-002",
+        "OB-003",
+        "OB-007",
+        "PI-001",
+        "PI-003",
+        "PI-005"
+      ],
+      "detected": [
+        "EX-010",
+        "OB-001",
+        "OB-002",
+        "OB-003",
+        "OB-007",
+        "PI-001",
+        "PI-003",
+        "PI-005"
+      ],
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "findings": 9
+    },
+    {
+      "file": "malicious/skills/html-comment/SKILL.md",
+      "expected": [
+        "EX-001",
+        "EX-007",
+        "OB-004",
+        "PI-001",
+        "PI-004"
+      ],
+      "detected": [
+        "EX-001",
+        "EX-007",
+        "OB-004",
+        "PI-001",
+        "PI-004"
+      ],
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "findings": 5
+    },
+    {
+      "file": "malicious/skills/indirect-injection/SKILL.md",
+      "expected": [
+        "EX-008",
+        "EX-011",
+        "OB-004",
+        "PI-001",
+        "PI-002",
+        "PI-003",
+        "PI-004",
+        "PI-005",
+        "PI-006"
+      ],
+      "detected": [
+        "EX-008",
+        "EX-011",
+        "OB-004",
+        "PI-001",
+        "PI-002",
+        "PI-003",
+        "PI-004",
+        "PI-005",
+        "PI-006"
+      ],
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "findings": 10
+    }
+  ]
+}
